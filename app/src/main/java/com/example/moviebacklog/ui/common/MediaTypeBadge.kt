@@ -1,0 +1,33 @@
+package com.example.moviebacklog.ui.common
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.example.moviebacklog.domain.model.MediaType
+
+@Composable
+fun MediaTypeBadge(
+    type: MediaType,
+    modifier: Modifier = Modifier
+) {
+    val (label, color) = when (type) {
+        MediaType.MOVIE -> "Movie" to Color(0xFF1565C0)
+        MediaType.TV_SERIES -> "Series" to Color(0xFF6A1B9A)
+    }
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelSmall,
+        color = Color.White,
+        modifier = modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(color.copy(alpha = 0.85f))
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    )
+}
