@@ -18,6 +18,7 @@ data class MediaItemRow(
     @SerialName("overview") val overview: String = "",
     @SerialName("year") val year: String = "",
     @SerialName("status") val status: String,
+    @SerialName("is_favorite") val isFavorite: Boolean = false,
     @SerialName("added_at") val addedAt: Long
 ) {
     fun toDomain() = MediaItem(
@@ -29,6 +30,7 @@ data class MediaItemRow(
         overview = overview,
         year = year,
         status = WatchStatus.valueOf(status),
+        isFavorite = isFavorite,
         addedAt = addedAt,
         userId = userId
     )
@@ -45,5 +47,6 @@ fun MediaItem.toRow() = MediaItemRow(
     overview = overview,
     year = year,
     status = status.name,
+    isFavorite = isFavorite,
     addedAt = addedAt
 )

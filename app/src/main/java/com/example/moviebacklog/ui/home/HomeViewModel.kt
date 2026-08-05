@@ -13,6 +13,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -29,27 +30,40 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val allItems: StateFlow<List<MediaItem>> = authRepository.currentUser
+    private val allItems: StateFlow<List<MediaItem>?> = authRepository.currentUser
         .flatMapLatest { user ->
             if (user == null) flowOf(emptyList())
             else getUserList(user.id)
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val isLoading: StateFlow<Boolean> = allItems
+        .map { it == null }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     val watchlistItems: StateFlow<List<MediaItem>> = allItems
+        .filterNotNull()
         .map { it.filter { item -> item.status == WatchStatus.WATCHLIST } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val watchingItems: StateFlow<List<MediaItem>> = allItems
+        .filterNotNull()
         .map { it.filter { item -> item.status == WatchStatus.WATCHING } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val watchedItems: StateFlow<List<MediaItem>> = allItems
+        .filterNotNull()
         .map { it.filter { item -> item.status == WatchStatus.WATCHED } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val stoppedItems: StateFlow<List<MediaItem>> = allItems
+        .filterNotNull()
         .map { it.filter { item -> item.status == WatchStatus.STOPPED } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val favoriteItems: StateFlow<List<MediaItem>> = allItems
+        .filterNotNull()
+        .map { it.filter { item -> item.isFavorite } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun changeStatus(item: MediaItem, newStatus: WatchStatus) {

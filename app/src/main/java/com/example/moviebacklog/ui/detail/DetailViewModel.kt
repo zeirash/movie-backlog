@@ -119,6 +119,15 @@ class DetailViewModel @Inject constructor(
         }
     }
 
+    fun toggleFavorite() {
+        val userId = authRepository.getCurrentUser()?.id ?: run {
+            viewModelScope.launch { _loginRequired.emit(Unit) }
+            return
+        }
+        val item = savedItem.value ?: return
+        viewModelScope.launch { updateStatus(item.copy(isFavorite = !item.isFavorite)) }
+    }
+
     fun removeFromList() {
         val userId = authRepository.getCurrentUser()?.id ?: run {
             viewModelScope.launch { _loginRequired.emit(Unit) }

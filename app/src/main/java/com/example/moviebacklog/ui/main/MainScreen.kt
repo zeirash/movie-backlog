@@ -1,5 +1,9 @@
 package com.example.moviebacklog.ui.main
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -71,12 +75,15 @@ fun MainScreen(
             }
         }
     ) { padding ->
-        Box(
+        AnimatedContent(
+            targetState = selectedTab,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
             modifier = Modifier
                 .padding(padding)
-                .consumeWindowInsets(padding)
-        ) {
-            when (selectedTab) {
+                .consumeWindowInsets(padding),
+            label = "tab"
+        ) { tab ->
+            when (tab) {
                 0 -> DiscoverScreen(onItemClick = onItemClick, onSearchClick = onNavigateToSearch)
                 1 -> MoviesScreen(onItemClick = onItemClick, onSearchClick = onNavigateToSearch)
                 2 -> TvShowsScreen(onItemClick = onItemClick, onSearchClick = onNavigateToSearch)

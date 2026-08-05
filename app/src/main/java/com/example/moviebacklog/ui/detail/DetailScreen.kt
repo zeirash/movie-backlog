@@ -23,10 +23,12 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -176,6 +178,7 @@ fun DetailScreen(
                             if (detail.type == MediaType.MOVIE) {
                                 val isWatchlist = savedItem?.status == WatchStatus.WATCHLIST
                                 val isWatched = savedItem?.status == WatchStatus.WATCHED
+                                val isFavorite = savedItem?.isFavorite == true
                                 Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                                     MovieActionButton(
                                         icon = Icons.Default.Bookmark,
@@ -199,9 +202,20 @@ fun DetailScreen(
                                             else viewModel.addOrUpdateStatus(WatchStatus.WATCHED)
                                         }
                                     )
+                                    if (savedItem != null) {
+                                        MovieActionButton(
+                                            icon = Icons.Outlined.FavoriteBorder,
+                                            activeIcon = Icons.Filled.Favorite,
+                                            label = "Favorite",
+                                            active = isFavorite,
+                                            activeColor = Color(0xFFE91E63),
+                                            onClick = { viewModel.toggleFavorite() }
+                                        )
+                                    }
                                 }
                             } else {
                                 // Series: Watchlist / Watched / Stopped + read-only Watching chip
+                                val isFavorite = savedItem?.isFavorite == true
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     if (savedItem?.status == WatchStatus.WATCHING) {
                                         Row(
@@ -259,6 +273,16 @@ fun DetailScreen(
                                                 else viewModel.addOrUpdateStatus(WatchStatus.STOPPED)
                                             }
                                         )
+                                        if (savedItem != null) {
+                                            MovieActionButton(
+                                                icon = Icons.Outlined.FavoriteBorder,
+                                                activeIcon = Icons.Filled.Favorite,
+                                                label = "Favorite",
+                                                active = isFavorite,
+                                                activeColor = Color(0xFFE91E63),
+                                                onClick = { viewModel.toggleFavorite() }
+                                            )
+                                        }
                                     }
                                 }
                             }

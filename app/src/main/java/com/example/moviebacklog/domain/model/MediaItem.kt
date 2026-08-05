@@ -9,6 +9,7 @@ data class MediaItem(
     val overview: String = "",
     val year: String = "",
     val status: WatchStatus = WatchStatus.WATCHLIST,
+    val isFavorite: Boolean = false,
     val addedAt: Long = System.currentTimeMillis(),
     val userId: String = ""
 ) {
